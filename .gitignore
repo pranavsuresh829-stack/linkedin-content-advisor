@@ -2,7 +2,7 @@ node_modules
 .next
 out
 build
-data
+/data
 *.db
 *.db-journal
 *.db-wal
@@ -12,3 +12,5 @@ data
 .DS_Store
 npm-debug.log*
 *.tsbuildinfo
+__pycache__/
+*.pyc
