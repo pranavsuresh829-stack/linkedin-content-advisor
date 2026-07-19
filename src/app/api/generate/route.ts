@@ -10,8 +10,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'topic is required' }, { status: 400 });
   }
 
-  const profile = getVoiceProfile();
-  const topPosts = getTopPosts(5);
+  const [profile, topPosts] = await Promise.all([getVoiceProfile(), getTopPosts(5)]);
   const system = voiceMatchSystemPrompt(profile, topPosts);
 
   try {

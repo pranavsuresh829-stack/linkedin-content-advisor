@@ -1,32 +1,33 @@
-import db from './db';
+import { getDb } from './db';
 import type { VoiceProfile } from './types';
 
-export function getVoiceProfile(): VoiceProfile {
-  const row = db
-    .prepare('SELECT sample_posts, style_notes, updated_at FROM voice_profile WHERE id = 1')
-    .get() as { sample_posts: string; style_notes: string; updated_at: string | null } | undefined;
+export async function getVoiceProfile(): Promise<VoiceProfile> {
+  const db = await getDb();
+  const result = await db.execute('SELECT sample_posts, style_notes, updated_at FROM voice_profile WHERE id = 1');
+  const row = result.rows[0];
 
   if (!row) {
     return { sample_posts: [], style_notes: '', updated_at: null };
   }
 
   return {
-    sample_posts: JSON.parse(row.sample_posts || '[]'),
-    style_notes: row.style_notes || '',
-    updated_at: row.updated_at,
+    sample_posts: JSON.parse((row.sample_posts as string) || '[]'),
+    style_notes: (row.style_notes as string) || '',
+    updated_at: row.updated_at as string | null,
   };
 }
 
-export function saveVoiceProfile(profile: { sample_posts: string[]; style_notes: string }): VoiceProfile {
+export async function saveVoiceProfile(profile: { sample_posts: string[]; style_notes: string }): Promise<VoiceProfile> {
+  const db = await getDb();
   const now = new Date().toISOString();
-  db.prepare(
-    `INSERT INTO voice_profile (id, sample_posts, style_notes, updated_at)
-     VALUES (1, ?, ?, ?)
-     ON CONFLICT(id) DO UPDATE SET
-       sample_posts = excluded.sample_posts,
-       style_notes = excluded.style_notes,
-       updated_at = excluded.updated_at`
-  ).run(JSON.stringify(profile.sample_posts), profile.style_notes, now);
-
+  await db.execute({
+    sql: `INSERT INTO voice_profile (id, sample_posts, style_notes, updated_at)
+          VALUES (1, ?, ?, ?)
+          ON CONFLICT(id) DO UPDATE SET
+            sample_posts = excluded.sample_posts,
+            style_notes = excluded.style_notes,
+            updated_at = excluded.updated_at`,
+    args: [JSON.stringify(profile.sample_posts), profile.style_notes, now],
+  });
   return getVoiceProfile();
 }

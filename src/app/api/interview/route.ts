@@ -32,8 +32,7 @@ export async function POST(req: NextRequest) {
     if (!topic || !Array.isArray(answers) || answers.length === 0) {
       return NextResponse.json({ error: 'topic and answers are required' }, { status: 400 });
     }
-    const profile = getVoiceProfile();
-    const topPosts = getTopPosts(5);
+    const [profile, topPosts] = await Promise.all([getVoiceProfile(), getTopPosts(5)]);
     const system = interviewDraftSystemPrompt(profile, topPosts);
     try {
       const draft = await complete(system, interviewDraftUserMessage(topic, answers), 1024);

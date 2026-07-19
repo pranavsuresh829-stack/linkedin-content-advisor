@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
     });
   });
 
-  const inserted = insertPostsBulk(valid);
+  const inserted = await insertPostsBulk(valid);
   return NextResponse.json({ inserted, skipped: skipped.length });
 }
 

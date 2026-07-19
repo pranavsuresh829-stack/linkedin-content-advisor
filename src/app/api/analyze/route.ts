@@ -10,9 +10,11 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'draft is required' }, { status: 400 });
   }
 
-  const profile = getVoiceProfile();
-  const topPosts = getTopPosts(5);
-  const bottomPosts = getBottomPosts(3);
+  const [profile, topPosts, bottomPosts] = await Promise.all([
+    getVoiceProfile(),
+    getTopPosts(5),
+    getBottomPosts(3),
+  ]);
   const system = analyzeDraftSystemPrompt(profile, topPosts, bottomPosts);
 
   try {

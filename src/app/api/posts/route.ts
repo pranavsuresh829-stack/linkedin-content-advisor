@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getAllPosts, insertPost } from '@/lib/posts';
 
 export async function GET() {
-  return NextResponse.json(getAllPosts());
+  return NextResponse.json(await getAllPosts());
 }
 
 export async function POST(req: NextRequest) {
@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'source must be "drafted" or "imported"' }, { status: 400 });
   }
 
-  const post = insertPost({
+  const post = await insertPost({
     content: content ?? null,
     date_posted,
     impressions: body.impressions ?? null,
