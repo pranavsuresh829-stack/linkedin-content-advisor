@@ -13,6 +13,7 @@ import {
   BarChart,
 } from 'recharts';
 import ImportCsv from './ImportCsv';
+import { fetchJson } from '@/lib/fetchJson';
 import type { Post } from '@/lib/types';
 
 function engagement(p: Post) {
@@ -33,12 +34,14 @@ function weekKey(dateStr: string) {
 export default function AnalyticsClient() {
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   function load() {
     setLoading(true);
-    fetch('/api/posts')
-      .then((r) => r.json())
+    setError(null);
+    fetchJson<Post[]>('/api/posts')
       .then(setPosts)
+      .catch((e) => setError(e instanceof Error ? e.message : 'Failed to load posts'))
       .finally(() => setLoading(false));
   }
 
@@ -81,6 +84,8 @@ export default function AnalyticsClient() {
   return (
     <div className="space-y-8">
       <ImportCsv onImported={load} />
+
+      {error && <p className="text-sm text-red-600">{error}</p>}
 
       {loading ? (
         <p className="text-sm text-twilight/50">Loading...</p>

@@ -10,14 +10,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'draft is required' }, { status: 400 });
   }
 
-  const [profile, topPosts, bottomPosts] = await Promise.all([
-    getVoiceProfile(),
-    getTopPosts(5),
-    getBottomPosts(3),
-  ]);
-  const system = analyzeDraftSystemPrompt(profile, topPosts, bottomPosts);
-
   try {
+    const [profile, topPosts, bottomPosts] = await Promise.all([
+      getVoiceProfile(),
+      getTopPosts(5),
+      getBottomPosts(3),
+    ]);
+    const system = analyzeDraftSystemPrompt(profile, topPosts, bottomPosts);
     const critique = await complete(system, `DRAFT:\n${draft.trim()}`, 1024);
     return NextResponse.json({ critique });
   } catch (err) {

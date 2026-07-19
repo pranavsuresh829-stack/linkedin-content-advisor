@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { fetchJson } from '@/lib/fetchJson';
+import type { VoiceProfile } from '@/lib/types';
 
 const DELIMITER = '\n\n---\n\n';
 
@@ -11,34 +13,37 @@ export default function VoiceClient() {
   const [saving, setSaving] = useState(false);
   const [savedAt, setSavedAt] = useState<string | null>(null);
   const [count, setCount] = useState(0);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch('/api/voice')
-      .then((r) => r.json())
+    fetchJson<VoiceProfile>('/api/voice')
       .then((profile) => {
         setSamplesText((profile.sample_posts ?? []).join(DELIMITER));
         setStyleNotes(profile.style_notes ?? '');
         setCount((profile.sample_posts ?? []).length);
         setSavedAt(profile.updated_at ?? null);
       })
+      .catch((e) => setError(e instanceof Error ? e.message : 'Failed to load voice profile'))
       .finally(() => setLoading(false));
   }, []);
 
   async function save() {
     setSaving(true);
+    setError(null);
     const sample_posts = samplesText
       .split(/\n\s*---\s*\n/)
       .map((s) => s.trim())
       .filter(Boolean);
     try {
-      const res = await fetch('/api/voice', {
+      const profile = await fetchJson<VoiceProfile>('/api/voice', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ sample_posts, style_notes: styleNotes }),
       });
-      const profile = await res.json();
       setCount(sample_posts.length);
       setSavedAt(profile.updated_at ?? null);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Failed to save voice profile');
     } finally {
       setSaving(false);
     }
@@ -82,6 +87,7 @@ export default function VoiceClient() {
         </button>
         {savedAt && <span className="text-xs text-twilight/40">Last saved {new Date(savedAt).toLocaleString()}</span>}
       </div>
+      {error && <p className="text-sm text-red-600">{error}</p>}
     </div>
   );
 }

@@ -2,7 +2,12 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getAllPosts, insertPost } from '@/lib/posts';
 
 export async function GET() {
-  return NextResponse.json(await getAllPosts());
+  try {
+    return NextResponse.json(await getAllPosts());
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Failed to load posts';
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
 }
 
 export async function POST(req: NextRequest) {
@@ -16,15 +21,19 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'source must be "drafted" or "imported"' }, { status: 400 });
   }
 
-  const post = await insertPost({
-    content: content ?? null,
-    date_posted,
-    impressions: body.impressions ?? null,
-    reactions: body.reactions ?? null,
-    comments: body.comments ?? null,
-    reposts: body.reposts ?? null,
-    source,
-  });
-
-  return NextResponse.json(post);
+  try {
+    const post = await insertPost({
+      content: content ?? null,
+      date_posted,
+      impressions: body.impressions ?? null,
+      reactions: body.reactions ?? null,
+      comments: body.comments ?? null,
+      reposts: body.reposts ?? null,
+      source,
+    });
+    return NextResponse.json(post);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Failed to save post';
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
 }

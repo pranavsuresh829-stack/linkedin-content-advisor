@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import DraftOutput from '@/components/DraftOutput';
+import { fetchJson } from '@/lib/fetchJson';
 
 export default function VoiceMatchTab() {
   const [topic, setTopic] = useState('');
@@ -14,13 +15,11 @@ export default function VoiceMatchTab() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch('/api/generate', {
+      const data = await fetchJson<{ draft: string }>('/api/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ topic }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Generation failed');
       setDraft(data.draft);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Something went wrong');

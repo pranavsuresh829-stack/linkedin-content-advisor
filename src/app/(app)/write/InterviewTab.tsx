@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import DraftOutput from '@/components/DraftOutput';
+import { fetchJson } from '@/lib/fetchJson';
 
 type Stage = 'topic' | 'questions' | 'draft';
 
@@ -19,13 +20,11 @@ export default function InterviewTab() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch('/api/interview', {
+      const data = await fetchJson<{ questions: string[] }>('/api/interview', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ step: 'questions', topic }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Failed to generate questions');
       setQuestions(data.questions);
       setAnswers(new Array(data.questions.length).fill(''));
       setStage('questions');
@@ -40,7 +39,7 @@ export default function InterviewTab() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch('/api/interview', {
+      const data = await fetchJson<{ draft: string }>('/api/interview', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -49,8 +48,6 @@ export default function InterviewTab() {
           answers: questions.map((q, i) => ({ question: q, answer: answers[i] })),
         }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Failed to generate draft');
       setDraft(data.draft);
       setStage('draft');
     } catch (e) {

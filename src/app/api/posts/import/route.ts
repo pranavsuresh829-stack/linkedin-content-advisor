@@ -34,8 +34,13 @@ export async function POST(req: NextRequest) {
     });
   });
 
-  const inserted = await insertPostsBulk(valid);
-  return NextResponse.json({ inserted, skipped: skipped.length });
+  try {
+    const inserted = await insertPostsBulk(valid);
+    return NextResponse.json({ inserted, skipped: skipped.length });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Import failed';
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
 }
 
 function numOrNull(v: unknown): number | null {

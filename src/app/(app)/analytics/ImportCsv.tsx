@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Papa from 'papaparse';
+import { fetchJson } from '@/lib/fetchJson';
 
 type FieldKey = 'date_posted' | 'content' | 'impressions' | 'reactions' | 'comments' | 'reposts';
 
@@ -65,12 +66,11 @@ export default function ImportCsv({ onImported }: { onImported: () => void }) {
         reposts: mapping.reposts ? row[mapping.reposts] : null,
       }));
 
-      const res = await fetch('/api/posts/import', {
+      const data = await fetchJson<{ inserted: number; skipped: number }>('/api/posts/import', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ rows: mapped }),
       });
-      const data = await res.json();
       setStatus(`Imported ${data.inserted} posts${data.skipped ? `, skipped ${data.skipped} (missing date)` : ''}.`);
       setHeaders([]);
       setRows([]);

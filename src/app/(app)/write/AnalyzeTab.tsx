@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { fetchJson } from '@/lib/fetchJson';
 
 export default function AnalyzeTab() {
   const [draft, setDraft] = useState('');
@@ -13,13 +14,11 @@ export default function AnalyzeTab() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch('/api/analyze', {
+      const data = await fetchJson<{ critique: string }>('/api/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ draft }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Analysis failed');
       setCritique(data.critique);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Something went wrong');
