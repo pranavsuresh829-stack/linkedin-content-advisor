@@ -1,0 +1,53 @@
+# LinkedIn Content Advisor
+
+A personal, self-hosted alternative to Stanley (getstanley.ai) — no monthly fee, no scheduling/publishing.
+Just voice-matched writing and real analytics from your own post history.
+
+It does **not** connect to LinkedIn's API (individual developer access can't read your feed/analytics,
+and this tool intentionally skips posting/scheduling). Analytics come from CSV exports you upload manually.
+
+## Setup
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Get an Anthropic API key at [console.anthropic.com](https://console.anthropic.com) (Settings → API Keys),
+   add a bit of credit under Billing.
+3. Copy `.env.example` to `.env.local` and fill in your key:
+   ```bash
+   cp .env.example .env.local
+   ```
+4. Run it:
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000).
+
+Data is stored locally in a SQLite file at `data/app.db` (gitignored) — nothing leaves your machine except
+calls to the Anthropic API for generation/analysis.
+
+## Using it
+
+1. **`/voice`** — paste 15-20 of your best/most-you LinkedIn posts and add style notes (tone, phrases you
+   use/avoid, formatting habits). Save. This context gets fed into every writing call.
+2. **`/write`** — three modes:
+   - **Write in my voice**: give a topic, get a voice-matched draft.
+   - **Interview me**: it asks 3-4 sharp questions about your topic, then turns your answers into a draft.
+   - **Analyze a draft**: paste something you wrote, get a critique against your voice profile and (if
+     imported) your historically top/bottom performing posts.
+3. **`/analytics`** — upload a CSV export from LinkedIn's post/creator analytics. Since LinkedIn's exact
+   export column names aren't fixed and can vary, the importer shows a column-mapping step after you choose
+   a file — map whatever headers your export has to date/impressions/reactions/comments/reposts/content.
+   No live API pull; re-upload a fresh export whenever you want updated numbers.
+
+Drafts you save from the Write tab are stored alongside imported posts (marked `source: drafted` vs.
+`imported`), so your own writing feeds back into the top/bottom-post context used for Analyze and future
+generations.
+
+## Tech
+
+Next.js 14 (App Router) + TypeScript + Tailwind, `better-sqlite3` for storage, `@anthropic-ai/sdk` for
+generation/analysis, `papaparse` for CSV import, `recharts` for charts. Single-user, local-only by design —
+deploy it yourself later if you want cross-device access, but that adds hosting/auth complexity not included
+here.

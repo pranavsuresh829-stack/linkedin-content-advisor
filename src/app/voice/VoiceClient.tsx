@@ -1,0 +1,87 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+
+const DELIMITER = '\n\n---\n\n';
+
+export default function VoiceClient() {
+  const [samplesText, setSamplesText] = useState('');
+  const [styleNotes, setStyleNotes] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [savedAt, setSavedAt] = useState<string | null>(null);
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    fetch('/api/voice')
+      .then((r) => r.json())
+      .then((profile) => {
+        setSamplesText((profile.sample_posts ?? []).join(DELIMITER));
+        setStyleNotes(profile.style_notes ?? '');
+        setCount((profile.sample_posts ?? []).length);
+        setSavedAt(profile.updated_at ?? null);
+      })
+      .finally(() => setLoading(false));
+  }, []);
+
+  async function save() {
+    setSaving(true);
+    const sample_posts = samplesText
+      .split(/\n\s*---\s*\n/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    try {
+      const res = await fetch('/api/voice', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sample_posts, style_notes: styleNotes }),
+      });
+      const profile = await res.json();
+      setCount(sample_posts.length);
+      setSavedAt(profile.updated_at ?? null);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  if (loading) return <p className="text-sm text-ink/50">Loading...</p>;
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <label className="mb-1 block text-sm font-medium">
+          Style notes <span className="text-ink/40">(tone rules, phrases you use/avoid, formatting habits)</span>
+        </label>
+        <textarea
+          className="h-28 w-full resize-y rounded-md border border-black/15 bg-white p-3 text-sm outline-none focus:border-accent"
+          placeholder="e.g. short lines, no corporate speak, I never use hashtags, I sign off with a one-line question..."
+          value={styleNotes}
+          onChange={(e) => setStyleNotes(e.target.value)}
+        />
+      </div>
+
+      <div>
+        <label className="mb-1 block text-sm font-medium">
+          Sample posts <span className="text-ink/40">({count} saved — separate posts with a line containing ---)</span>
+        </label>
+        <textarea
+          className="h-96 w-full resize-y rounded-md border border-black/15 bg-white p-3 font-mono text-sm outline-none focus:border-accent"
+          placeholder={'Paste your first post here\n\n---\n\nPaste your second post here\n\n---\n\n...'}
+          value={samplesText}
+          onChange={(e) => setSamplesText(e.target.value)}
+        />
+      </div>
+
+      <div className="flex items-center gap-3">
+        <button
+          onClick={save}
+          disabled={saving}
+          className="rounded-md bg-ink px-4 py-2 text-sm font-medium text-paper disabled:opacity-50"
+        >
+          {saving ? 'Saving...' : 'Save voice profile'}
+        </button>
+        {savedAt && <span className="text-xs text-ink/40">Last saved {new Date(savedAt).toLocaleString()}</span>}
+      </div>
+    </div>
+  );
+}

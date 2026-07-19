@@ -1,0 +1,54 @@
+'use client';
+
+import { useState } from 'react';
+import DraftOutput from '@/components/DraftOutput';
+
+export default function VoiceMatchTab() {
+  const [topic, setTopic] = useState('');
+  const [draft, setDraft] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function generate() {
+    if (!topic.trim()) return;
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch('/api/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ topic }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Generation failed');
+      setDraft(data.draft);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Something went wrong');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="space-y-4">
+      <div>
+        <label className="mb-1 block text-sm font-medium">Topic or rough idea</label>
+        <textarea
+          className="h-24 w-full resize-y rounded-md border border-black/15 bg-white p-3 text-sm outline-none focus:border-accent"
+          placeholder="e.g. the mistake I made pricing my first freelance project"
+          value={topic}
+          onChange={(e) => setTopic(e.target.value)}
+        />
+      </div>
+      <button
+        onClick={generate}
+        disabled={loading || !topic.trim()}
+        className="rounded-md bg-ink px-4 py-2 text-sm font-medium text-paper disabled:opacity-50"
+      >
+        {loading ? 'Writing...' : draft ? 'Regenerate' : 'Generate draft'}
+      </button>
+      {error && <p className="text-sm text-red-600">{error}</p>}
+      {draft && <DraftOutput draft={draft} onChange={setDraft} />}
+    </div>
+  );
+}
