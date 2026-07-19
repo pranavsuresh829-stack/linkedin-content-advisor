@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import MountainHero from '@/components/MountainHero';
+import CairnMascot from '@/components/CairnMascot';
 
 const CAPABILITIES = [
   {
@@ -19,7 +20,13 @@ const CAPABILITIES = [
 export default function LandingPage() {
   return (
     <div className="bg-glacier">
-      <MountainHero />
+      <div className="relative">
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center gap-2 px-8 py-6">
+          <CairnMascot className="h-7 w-auto" />
+          <span className="font-display text-base font-medium text-glacier">Cairn</span>
+        </div>
+        <MountainHero />
+      </div>
 
       <section className="mx-auto max-w-4xl px-8 py-28">
         <h2 className="font-display text-3xl font-medium tracking-tight text-twilight">How it works</h2>
@@ -44,7 +51,7 @@ export default function LandingPage() {
 
       <footer className="bg-pine px-8 py-10">
         <div className="mx-auto flex max-w-4xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-body text-sm text-glacier/70">LinkedIn Content Advisor — built for one person.</p>
+          <p className="font-body text-sm text-glacier/70">Cairn — built for one person.</p>
           <Link href="/write" className="font-body text-sm text-glacier/70 underline underline-offset-4 hover:text-glacier">
             Enter the tool
           </Link>

@@ -74,9 +74,9 @@ export default function InterviewTab() {
       {stage === 'topic' && (
         <>
           <div>
-            <label className="mb-1 block text-sm font-medium">What do you want to post about?</label>
+            <label className="mb-1 block text-sm font-medium text-twilight/80">What do you want to post about?</label>
             <textarea
-              className="h-24 w-full resize-y rounded-md border border-black/15 bg-white p-3 text-sm outline-none focus:border-accent"
+              className="h-24 w-full resize-y rounded-md border border-shadow-blue/40 bg-white p-3 text-sm text-twilight outline-none focus:border-lake"
               placeholder="e.g. a project that shipped late and what I'd do differently"
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
@@ -85,7 +85,7 @@ export default function InterviewTab() {
           <button
             onClick={askQuestions}
             disabled={loading || !topic.trim()}
-            className="rounded-md bg-ink px-4 py-2 text-sm font-medium text-paper disabled:opacity-50"
+            className="rounded-md bg-twilight px-4 py-2 text-sm font-medium text-glacier transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {loading ? 'Thinking...' : 'Start interview'}
           </button>
@@ -97,9 +97,9 @@ export default function InterviewTab() {
           <div className="space-y-4">
             {questions.map((q, i) => (
               <div key={i}>
-                <label className="mb-1 block text-sm font-medium">{q}</label>
+                <label className="mb-1 block text-sm font-medium text-twilight/80">{q}</label>
                 <textarea
-                  className="h-20 w-full resize-y rounded-md border border-black/15 bg-white p-3 text-sm outline-none focus:border-accent"
+                  className="h-20 w-full resize-y rounded-md border border-shadow-blue/40 bg-white p-3 text-sm text-twilight outline-none focus:border-lake"
                   value={answers[i]}
                   onChange={(e) => setAnswers((prev) => prev.map((a, j) => (j === i ? e.target.value : a)))}
                 />
@@ -110,11 +110,11 @@ export default function InterviewTab() {
             <button
               onClick={writeDraft}
               disabled={loading || answers.some((a) => !a.trim())}
-              className="rounded-md bg-ink px-4 py-2 text-sm font-medium text-paper disabled:opacity-50"
+              className="rounded-md bg-twilight px-4 py-2 text-sm font-medium text-glacier transition-opacity hover:opacity-90 disabled:opacity-50"
             >
               {loading ? 'Writing...' : 'Write the post'}
             </button>
-            <button onClick={reset} className="rounded-md border border-black/15 px-4 py-2 text-sm hover:bg-black/5">
+            <button onClick={reset} className="rounded-md border border-shadow-blue/40 px-4 py-2 text-sm text-twilight hover:bg-twilight/5">
               Start over
             </button>
           </div>
@@ -124,7 +124,7 @@ export default function InterviewTab() {
       {stage === 'draft' && (
         <>
           <DraftOutput draft={draft} onChange={setDraft} />
-          <button onClick={reset} className="rounded-md border border-black/15 px-4 py-2 text-sm hover:bg-black/5">
+          <button onClick={reset} className="rounded-md border border-shadow-blue/40 px-4 py-2 text-sm text-twilight hover:bg-twilight/5">
             Start a new interview
           </button>
         </>

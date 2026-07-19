@@ -134,12 +134,11 @@ export default function MountainHero() {
             </p>
             <Link
               href="/write"
-              className="group relative mt-10 inline-flex items-center gap-2 font-display text-lg text-dawn"
+              className="group relative mt-10 inline-flex items-center gap-2 font-display text-lg text-glacier"
+              style={{ textShadow: '0 2px 14px rgba(11, 20, 32, 0.55)' }}
             >
-              <span className="border-b border-dawn/40 pb-0.5 transition-colors group-hover:border-dawn">
-                Enter the tool
-              </span>
-              <span className="transition-transform group-hover:translate-x-1">→</span>
+              <span className="border-b border-dawn pb-0.5 transition-colors">Enter the tool</span>
+              <span className="text-dawn transition-transform group-hover:translate-x-1">→</span>
             </Link>
           </div>
         </div>

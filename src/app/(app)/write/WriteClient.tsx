@@ -19,14 +19,16 @@ export default function WriteClient() {
 
   return (
     <div>
-      <div className="mb-6 flex gap-1 border-b border-black/10">
+      <div className="mb-6 flex gap-1 border-b border-shadow-blue/30">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActive(tab.id)}
             className={clsx(
               'border-b-2 px-3 py-2 text-sm font-medium transition-colors',
-              active === tab.id ? 'border-ink text-ink' : 'border-transparent text-ink/50 hover:text-ink'
+              active === tab.id
+                ? 'border-lake text-twilight'
+                : 'border-transparent text-twilight/45 hover:text-twilight'
             )}
           >
             {tab.label}

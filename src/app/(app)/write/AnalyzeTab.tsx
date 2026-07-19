@@ -31,9 +31,9 @@ export default function AnalyzeTab() {
   return (
     <div className="space-y-4">
       <div>
-        <label className="mb-1 block text-sm font-medium">Paste a post you've written</label>
+        <label className="mb-1 block text-sm font-medium text-twilight/80">Paste a post you've written</label>
         <textarea
-          className="h-48 w-full resize-y rounded-md border border-black/15 bg-white p-3 text-sm outline-none focus:border-accent"
+          className="h-48 w-full resize-y rounded-md border border-shadow-blue/40 bg-white p-3 text-sm text-twilight outline-none focus:border-lake"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
         />
@@ -41,13 +41,13 @@ export default function AnalyzeTab() {
       <button
         onClick={analyze}
         disabled={loading || !draft.trim()}
-        className="rounded-md bg-ink px-4 py-2 text-sm font-medium text-paper disabled:opacity-50"
+        className="rounded-md bg-twilight px-4 py-2 text-sm font-medium text-glacier transition-opacity hover:opacity-90 disabled:opacity-50"
       >
         {loading ? 'Analyzing...' : 'Analyze against my history'}
       </button>
       {error && <p className="text-sm text-red-600">{error}</p>}
       {critique && (
-        <div className="whitespace-pre-wrap rounded-md border border-black/15 bg-white p-4 text-sm leading-relaxed">
+        <div className="whitespace-pre-wrap rounded-md border border-shadow-blue/40 bg-white p-4 text-sm leading-relaxed text-twilight">
           {critique}
         </div>
       )}

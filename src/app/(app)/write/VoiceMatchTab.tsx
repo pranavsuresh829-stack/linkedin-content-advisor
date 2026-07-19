@@ -32,9 +32,9 @@ export default function VoiceMatchTab() {
   return (
     <div className="space-y-4">
       <div>
-        <label className="mb-1 block text-sm font-medium">Topic or rough idea</label>
+        <label className="mb-1 block text-sm font-medium text-twilight/80">Topic or rough idea</label>
         <textarea
-          className="h-24 w-full resize-y rounded-md border border-black/15 bg-white p-3 text-sm outline-none focus:border-accent"
+          className="h-24 w-full resize-y rounded-md border border-shadow-blue/40 bg-white p-3 text-sm text-twilight outline-none focus:border-lake"
           placeholder="e.g. the mistake I made pricing my first freelance project"
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
@@ -43,7 +43,7 @@ export default function VoiceMatchTab() {
       <button
         onClick={generate}
         disabled={loading || !topic.trim()}
-        className="rounded-md bg-ink px-4 py-2 text-sm font-medium text-paper disabled:opacity-50"
+        className="rounded-md bg-twilight px-4 py-2 text-sm font-medium text-glacier transition-opacity hover:opacity-90 disabled:opacity-50"
       >
         {loading ? 'Writing...' : draft ? 'Regenerate' : 'Generate draft'}
       </button>

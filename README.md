@@ -1,6 +1,6 @@
-# LinkedIn Content Advisor
+# Cairn
 
-A personal, self-hosted alternative to Stanley (getstanley.ai) — no monthly fee, no scheduling/publishing.
+A personal LinkedIn writing tool — self-hosted alternative to Stanley (getstanley.ai). No monthly fee, no scheduling/publishing.
 Just voice-matched writing and real analytics from your own post history.
 
 It does **not** connect to LinkedIn's API (individual developer access can't read your feed/analytics,

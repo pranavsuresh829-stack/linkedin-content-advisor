@@ -84,17 +84,17 @@ export default function ImportCsv({ onImported }: { onImported: () => void }) {
   }
 
   return (
-    <div className="space-y-4 rounded-md border border-black/15 bg-white p-4">
+    <div className="space-y-4 rounded-md border border-shadow-blue/40 bg-white p-4">
       <div>
-        <label className="mb-1 block text-sm font-medium">Import LinkedIn analytics CSV</label>
-        <p className="mb-2 text-xs text-ink/50">
+        <label className="mb-1 block text-sm font-medium text-twilight/80">Import LinkedIn analytics CSV</label>
+        <p className="mb-2 text-xs text-twilight/50">
           LinkedIn's export column names vary — map your columns below after choosing a file.
         </p>
         <input
           type="file"
           accept=".csv"
           onChange={(e) => e.target.files?.[0] && handleFile(e.target.files[0])}
-          className="text-sm"
+          className="text-sm text-twilight"
         />
       </div>
 
@@ -103,12 +103,12 @@ export default function ImportCsv({ onImported }: { onImported: () => void }) {
           <div className="grid grid-cols-2 gap-3">
             {FIELDS.map((field) => (
               <div key={field.key}>
-                <label className="mb-1 block text-xs font-medium text-ink/70">
+                <label className="mb-1 block text-xs font-medium text-twilight/70">
                   {field.label}
                   {field.required && ' *'}
                 </label>
                 <select
-                  className="w-full rounded-md border border-black/15 bg-white p-2 text-sm"
+                  className="w-full rounded-md border border-shadow-blue/40 bg-white p-2 text-sm text-twilight"
                   value={mapping[field.key] ?? ''}
                   onChange={(e) => setMapping((prev) => ({ ...prev, [field.key]: e.target.value || undefined }))}
                 >
@@ -122,18 +122,18 @@ export default function ImportCsv({ onImported }: { onImported: () => void }) {
               </div>
             ))}
           </div>
-          <p className="text-xs text-ink/50">{rows.length} rows detected.</p>
+          <p className="text-xs text-twilight/50">{rows.length} rows detected.</p>
           <button
             onClick={runImport}
             disabled={importing}
-            className="rounded-md bg-ink px-4 py-2 text-sm font-medium text-paper disabled:opacity-50"
+            className="rounded-md bg-twilight px-4 py-2 text-sm font-medium text-glacier transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {importing ? 'Importing...' : `Import ${rows.length} rows`}
           </button>
         </div>
       )}
 
-      {status && <p className="text-sm text-ink/70">{status}</p>}
+      {status && <p className="text-sm text-twilight/70">{status}</p>}
     </div>
   );
 }

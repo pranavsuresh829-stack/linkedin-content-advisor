@@ -44,16 +44,16 @@ export default function VoiceClient() {
     }
   }
 
-  if (loading) return <p className="text-sm text-ink/50">Loading...</p>;
+  if (loading) return <p className="text-sm text-twilight/50">Loading...</p>;
 
   return (
     <div className="space-y-6">
       <div>
-        <label className="mb-1 block text-sm font-medium">
-          Style notes <span className="text-ink/40">(tone rules, phrases you use/avoid, formatting habits)</span>
+        <label className="mb-1 block text-sm font-medium text-twilight/80">
+          Style notes <span className="text-twilight/40">(tone rules, phrases you use/avoid, formatting habits)</span>
         </label>
         <textarea
-          className="h-28 w-full resize-y rounded-md border border-black/15 bg-white p-3 text-sm outline-none focus:border-accent"
+          className="h-28 w-full resize-y rounded-md border border-shadow-blue/40 bg-white p-3 text-sm text-twilight outline-none focus:border-lake"
           placeholder="e.g. short lines, no corporate speak, I never use hashtags, I sign off with a one-line question..."
           value={styleNotes}
           onChange={(e) => setStyleNotes(e.target.value)}
@@ -61,11 +61,11 @@ export default function VoiceClient() {
       </div>
 
       <div>
-        <label className="mb-1 block text-sm font-medium">
-          Sample posts <span className="text-ink/40">({count} saved — separate posts with a line containing ---)</span>
+        <label className="mb-1 block text-sm font-medium text-twilight/80">
+          Sample posts <span className="text-twilight/40">({count} saved — separate posts with a line containing ---)</span>
         </label>
         <textarea
-          className="h-96 w-full resize-y rounded-md border border-black/15 bg-white p-3 font-mono text-sm outline-none focus:border-accent"
+          className="h-96 w-full resize-y rounded-md border border-shadow-blue/40 bg-white p-3 font-mono text-sm text-twilight outline-none focus:border-lake"
           placeholder={'Paste your first post here\n\n---\n\nPaste your second post here\n\n---\n\n...'}
           value={samplesText}
           onChange={(e) => setSamplesText(e.target.value)}
@@ -76,11 +76,11 @@ export default function VoiceClient() {
         <button
           onClick={save}
           disabled={saving}
-          className="rounded-md bg-ink px-4 py-2 text-sm font-medium text-paper disabled:opacity-50"
+          className="rounded-md bg-twilight px-4 py-2 text-sm font-medium text-glacier transition-opacity hover:opacity-90 disabled:opacity-50"
         >
           {saving ? 'Saving...' : 'Save voice profile'}
         </button>
-        {savedAt && <span className="text-xs text-ink/40">Last saved {new Date(savedAt).toLocaleString()}</span>}
+        {savedAt && <span className="text-xs text-twilight/40">Last saved {new Date(savedAt).toLocaleString()}</span>}
       </div>
     </div>
   );

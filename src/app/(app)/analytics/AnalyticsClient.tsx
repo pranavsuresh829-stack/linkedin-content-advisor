@@ -83,47 +83,47 @@ export default function AnalyticsClient() {
       <ImportCsv onImported={load} />
 
       {loading ? (
-        <p className="text-sm text-ink/50">Loading...</p>
+        <p className="text-sm text-twilight/50">Loading...</p>
       ) : posts.length === 0 ? (
-        <p className="text-sm text-ink/50">No posts yet. Import a CSV export, or save a draft from the Write tab.</p>
+        <p className="text-sm text-twilight/50">No posts yet. Import a CSV export, or save a draft from the Write tab.</p>
       ) : (
         <>
           <section>
-            <h2 className="mb-3 text-sm font-semibold">Engagement over time</h2>
+            <h2 className="mb-3 font-display text-base font-medium text-twilight">Engagement over time</h2>
             {timeSeries.length > 0 ? (
               <ResponsiveContainer width="100%" height={260}>
                 <LineChart data={timeSeries}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#00000012" />
-                  <XAxis dataKey="date" tick={{ fontSize: 11 }} />
-                  <YAxis tick={{ fontSize: 11 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#5B4B7A1A" />
+                  <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#5B4B7A99' }} />
+                  <YAxis tick={{ fontSize: 11, fill: '#5B4B7A99' }} />
                   <Tooltip />
-                  <Line type="monotone" dataKey="engagement" stroke="#2563eb" strokeWidth={2} dot={false} name="Engagement" />
-                  <Line type="monotone" dataKey="impressions" stroke="#94a3b8" strokeWidth={2} dot={false} name="Impressions" />
+                  <Line type="monotone" dataKey="engagement" stroke="#3E7C8A" strokeWidth={2} dot={false} name="Engagement" />
+                  <Line type="monotone" dataKey="impressions" stroke="#F2A65A" strokeWidth={2} dot={false} name="Impressions" />
                 </LineChart>
               </ResponsiveContainer>
             ) : (
-              <p className="text-sm text-ink/50">No posts with metrics yet.</p>
+              <p className="text-sm text-twilight/50">No posts with metrics yet.</p>
             )}
           </section>
 
           <section>
-            <h2 className="mb-3 text-sm font-semibold">Posting cadence (per week)</h2>
+            <h2 className="mb-3 font-display text-base font-medium text-twilight">Posting cadence (per week)</h2>
             <ResponsiveContainer width="100%" height={200}>
               <BarChart data={cadence}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#00000012" />
-                <XAxis dataKey="week" tick={{ fontSize: 10 }} />
-                <YAxis tick={{ fontSize: 11 }} allowDecimals={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#5B4B7A1A" />
+                <XAxis dataKey="week" tick={{ fontSize: 10, fill: '#5B4B7A99' }} />
+                <YAxis tick={{ fontSize: 11, fill: '#5B4B7A99' }} allowDecimals={false} />
                 <Tooltip />
-                <Bar dataKey="count" fill="#141414" radius={[3, 3, 0, 0]} />
+                <Bar dataKey="count" fill="#5B4B7A" radius={[3, 3, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </section>
 
           <section>
-            <h2 className="mb-3 text-sm font-semibold">Top posts by engagement rate</h2>
-            <div className="overflow-x-auto rounded-md border border-black/15 bg-white">
+            <h2 className="mb-3 font-display text-base font-medium text-twilight">Top posts by engagement rate</h2>
+            <div className="overflow-x-auto rounded-md border border-shadow-blue/40 bg-white">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-black/10 text-xs uppercase text-ink/50">
+                <thead className="border-b border-shadow-blue/30 text-xs uppercase text-twilight/50">
                   <tr>
                     <th className="px-3 py-2">Date</th>
                     <th className="px-3 py-2">Post</th>
@@ -134,12 +134,14 @@ export default function AnalyticsClient() {
                 </thead>
                 <tbody>
                   {topPosts.map((p) => (
-                    <tr key={p.id} className="border-b border-black/5 last:border-0">
-                      <td className="px-3 py-2 whitespace-nowrap text-ink/70">{p.date_posted}</td>
-                      <td className="max-w-xs truncate px-3 py-2">{p.content ?? <span className="text-ink/30">(no text stored)</span>}</td>
-                      <td className="px-3 py-2 text-ink/70">{p.impressions ?? '—'}</td>
-                      <td className="px-3 py-2 text-ink/70">{engagement(p)}</td>
-                      <td className="px-3 py-2 text-ink/70">
+                    <tr key={p.id} className="border-b border-shadow-blue/15 last:border-0">
+                      <td className="px-3 py-2 whitespace-nowrap text-twilight/70">{p.date_posted}</td>
+                      <td className="max-w-xs truncate px-3 py-2 text-twilight">
+                        {p.content ?? <span className="text-twilight/30">(no text stored)</span>}
+                      </td>
+                      <td className="px-3 py-2 text-twilight/70">{p.impressions ?? '—'}</td>
+                      <td className="px-3 py-2 text-twilight/70">{engagement(p)}</td>
+                      <td className="px-3 py-2 text-twilight/70">
                         {engagementRate(p) !== null ? `${(engagementRate(p)! * 100).toFixed(2)}%` : '—'}
                       </td>
                     </tr>

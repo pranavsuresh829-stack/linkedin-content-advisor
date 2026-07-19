@@ -35,18 +35,21 @@ export default function DraftOutput({ draft, onChange }: { draft: string; onChan
   return (
     <div className="space-y-2">
       <textarea
-        className="h-64 w-full resize-y rounded-md border border-black/15 bg-white p-3 text-sm outline-none focus:border-accent"
+        className="h-64 w-full resize-y rounded-md border border-shadow-blue/40 bg-white p-3 text-sm text-twilight outline-none focus:border-lake"
         value={draft}
         onChange={(e) => onChange(e.target.value)}
       />
       <div className="flex gap-2">
-        <button onClick={copy} className="rounded-md border border-black/15 px-3 py-1.5 text-sm hover:bg-black/5">
+        <button
+          onClick={copy}
+          className="rounded-md border border-shadow-blue/40 px-3 py-1.5 text-sm text-twilight hover:bg-twilight/5"
+        >
           {copied ? 'Copied' : 'Copy'}
         </button>
         <button
           onClick={saveAsDraft}
           disabled={saving}
-          className="rounded-md border border-black/15 px-3 py-1.5 text-sm hover:bg-black/5 disabled:opacity-50"
+          className="rounded-md border border-shadow-blue/40 px-3 py-1.5 text-sm text-twilight hover:bg-twilight/5 disabled:opacity-50"
         >
           {saved ? 'Saved' : saving ? 'Saving...' : 'Save to post history'}
         </button>
