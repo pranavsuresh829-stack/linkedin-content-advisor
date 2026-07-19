@@ -2,13 +2,71 @@
 @tailwind components;
 @tailwind utilities;
 
-html,
-body {
-  background-color: #faf9f7;
-  color: #141414;
-}
-
 textarea,
 input {
   font-family: inherit;
+}
+
+@keyframes sky-drift {
+  0%,
+  100% {
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    filter: hue-rotate(7deg);
+  }
+}
+
+@keyframes mist-drift {
+  0%,
+  100% {
+    transform: translateX(-3%);
+  }
+  50% {
+    transform: translateX(3%);
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes lake-shimmer {
+  0% {
+    transform: translateX(-60%) translateY(-60%) rotate(20deg);
+  }
+  100% {
+    transform: translateX(60%) translateY(60%) rotate(20deg);
+  }
+}
+
+.animate-sky-drift {
+  animation: sky-drift 50s ease-in-out infinite;
+}
+
+.animate-mist-drift {
+  animation: mist-drift 30s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 7s ease-in-out infinite;
+}
+
+.animate-lake-shimmer {
+  animation: lake-shimmer 9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sky-drift,
+  .animate-mist-drift,
+  .animate-glow-pulse,
+  .animate-lake-shimmer {
+    animation: none;
+  }
 }

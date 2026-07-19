@@ -1,6 +1,21 @@
 import type { Metadata } from 'next';
-import Nav from '@/components/Nav';
+import { Fraunces, Work_Sans } from 'next/font/google';
 import './globals.css';
+
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  variable: '--font-display',
+  style: ['italic', 'normal'],
+  weight: ['500', '600'],
+  display: 'swap',
+});
+
+const workSans = Work_Sans({
+  subsets: ['latin'],
+  variable: '--font-body',
+  weight: ['400', '500', '600'],
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: 'LinkedIn Content Advisor',
@@ -9,11 +24,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-paper text-ink antialiased">
-        <Nav />
-        <main className="mx-auto max-w-4xl px-6 py-10">{children}</main>
-      </body>
+    <html lang="en" className={`${fraunces.variable} ${workSans.variable}`}>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

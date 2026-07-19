@@ -16,7 +16,9 @@ export default function Nav() {
   return (
     <header className="border-b border-black/10">
       <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
-        <span className="text-sm font-semibold tracking-tight">LinkedIn Content Advisor</span>
+        <Link href="/" className="text-sm font-semibold tracking-tight">
+          LinkedIn Content Advisor
+        </Link>
         <nav className="flex gap-1">
           {links.map((link) => {
             const active = pathname?.startsWith(link.href);
