@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import DraftOutput from '@/components/DraftOutput';
 import { fetchJson } from '@/lib/fetchJson';
+import { getTopPosts, getVoiceProfile } from '@/lib/localStore';
 
 export default function VoiceMatchTab() {
   const [topic, setTopic] = useState('');
@@ -18,7 +19,7 @@ export default function VoiceMatchTab() {
       const data = await fetchJson<{ draft: string }>('/api/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ topic }),
+        body: JSON.stringify({ topic, voiceProfile: getVoiceProfile(), topPosts: getTopPosts(5) }),
       });
       setDraft(data.draft);
     } catch (e) {

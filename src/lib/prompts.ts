@@ -1,5 +1,5 @@
 import type { InterviewQA, Post, VoiceProfile } from './types';
-import { engagement, engagementRate } from './posts';
+import { engagement, engagementRate } from './engagement';
 
 function formatPost(p: Post): string {
   const rate = engagementRate(p);

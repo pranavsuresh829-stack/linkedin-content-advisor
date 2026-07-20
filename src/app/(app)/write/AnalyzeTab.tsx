@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { fetchJson } from '@/lib/fetchJson';
+import { getBottomPosts, getTopPosts, getVoiceProfile } from '@/lib/localStore';
 
 export default function AnalyzeTab() {
   const [draft, setDraft] = useState('');
@@ -17,7 +18,12 @@ export default function AnalyzeTab() {
       const data = await fetchJson<{ critique: string }>('/api/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ draft }),
+        body: JSON.stringify({
+          draft,
+          voiceProfile: getVoiceProfile(),
+          topPosts: getTopPosts(5),
+          bottomPosts: getBottomPosts(3),
+        }),
       });
       setCritique(data.critique);
     } catch (e) {

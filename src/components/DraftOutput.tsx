@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { fetchJson } from '@/lib/fetchJson';
+import { insertPost } from '@/lib/localStore';
 
 export default function DraftOutput({ draft, onChange }: { draft: string; onChange: (v: string) => void }) {
   const [copied, setCopied] = useState(false);
@@ -15,18 +15,18 @@ export default function DraftOutput({ draft, onChange }: { draft: string; onChan
     setTimeout(() => setCopied(false), 1500);
   }
 
-  async function saveAsDraft() {
+  function saveAsDraft() {
     setSaving(true);
     setError(null);
     try {
-      await fetchJson('/api/posts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          content: draft,
-          date_posted: new Date().toISOString().slice(0, 10),
-          source: 'drafted',
-        }),
+      insertPost({
+        content: draft,
+        date_posted: new Date().toISOString().slice(0, 10),
+        impressions: null,
+        reactions: null,
+        comments: null,
+        reposts: null,
+        source: 'drafted',
       });
       setSaved(true);
       setTimeout(() => setSaved(false), 1500);

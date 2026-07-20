@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import Papa from 'papaparse';
-import { fetchJson } from '@/lib/fetchJson';
+import { insertPostsBulk } from '@/lib/localStore';
+import type { NewPost } from '@/lib/types';
 
 type FieldKey = 'date_posted' | 'content' | 'impressions' | 'reactions' | 'comments' | 'reposts';
 
@@ -20,6 +21,12 @@ function parseDate(value: string): string | null {
   const d = new Date(value);
   if (isNaN(d.getTime())) return null;
   return d.toISOString().slice(0, 10);
+}
+
+function numOrNull(v: unknown): number | null {
+  if (v === null || v === undefined || v === '') return null;
+  const n = typeof v === 'number' ? v : Number(String(v).replace(/[^0-9.-]/g, ''));
+  return Number.isFinite(n) ? n : null;
 }
 
 export default function ImportCsv({ onImported }: { onImported: () => void }) {
@@ -49,7 +56,7 @@ export default function ImportCsv({ onImported }: { onImported: () => void }) {
     });
   }
 
-  async function runImport() {
+  function runImport() {
     if (!mapping.date_posted) {
       setStatus('Map a "Date posted" column before importing.');
       return;
@@ -57,21 +64,28 @@ export default function ImportCsv({ onImported }: { onImported: () => void }) {
     setImporting(true);
     setStatus(null);
     try {
-      const mapped = rows.map((row) => ({
-        date_posted: parseDate(row[mapping.date_posted!]),
-        content: mapping.content ? row[mapping.content] || null : null,
-        impressions: mapping.impressions ? row[mapping.impressions] : null,
-        reactions: mapping.reactions ? row[mapping.reactions] : null,
-        comments: mapping.comments ? row[mapping.comments] : null,
-        reposts: mapping.reposts ? row[mapping.reposts] : null,
-      }));
+      const valid: NewPost[] = [];
+      let skipped = 0;
 
-      const data = await fetchJson<{ inserted: number; skipped: number }>('/api/posts/import', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ rows: mapped }),
-      });
-      setStatus(`Imported ${data.inserted} posts${data.skipped ? `, skipped ${data.skipped} (missing date)` : ''}.`);
+      for (const row of rows) {
+        const date_posted = parseDate(row[mapping.date_posted]);
+        if (!date_posted) {
+          skipped++;
+          continue;
+        }
+        valid.push({
+          content: mapping.content ? row[mapping.content] || null : null,
+          date_posted,
+          impressions: mapping.impressions ? numOrNull(row[mapping.impressions]) : null,
+          reactions: mapping.reactions ? numOrNull(row[mapping.reactions]) : null,
+          comments: mapping.comments ? numOrNull(row[mapping.comments]) : null,
+          reposts: mapping.reposts ? numOrNull(row[mapping.reposts]) : null,
+          source: 'imported',
+        });
+      }
+
+      const inserted = insertPostsBulk(valid);
+      setStatus(`Imported ${inserted} posts${skipped ? `, skipped ${skipped} (missing/unparseable date)` : ''}.`);
       setHeaders([]);
       setRows([]);
       setMapping({});

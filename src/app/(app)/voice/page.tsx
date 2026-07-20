@@ -1,4 +1,5 @@
 import VoiceClient from './VoiceClient';
+import DataBackup from '@/components/DataBackup';
 
 export default function VoicePage() {
   return (
@@ -11,6 +12,7 @@ export default function VoicePage() {
         </p>
       </div>
       <VoiceClient />
+      <DataBackup />
     </div>
   );
 }

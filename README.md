@@ -24,14 +24,18 @@ and this tool intentionally skips posting/scheduling). Analytics come from CSV e
    ```
    Open [http://localhost:3000](http://localhost:3000).
 
-By default, data is stored locally in a SQLite file at `data/app.db` (gitignored) — nothing leaves your
-machine except calls to the Anthropic API for generation/analysis. See **Deploying** below if you want it
-hosted instead of run locally.
+All data (your voice profile, sample posts, imported analytics, drafts) lives in your browser's
+`localStorage` — there's no database and nothing is synced anywhere. That means: no extra accounts to set
+up, it deploys anywhere with zero config beyond the Anthropic key, but your data is tied to one browser on
+one device, and clearing your browser data deletes it permanently. Use the **Export backup** button on
+`/voice` periodically (and definitely before clearing browser data or switching browsers) — it downloads a
+JSON file you can re-import with **Import backup**.
 
 ## Using it
 
 1. **`/voice`** — paste 15-20 of your best/most-you LinkedIn posts and add style notes (tone, phrases you
-   use/avoid, formatting habits). Save. This context gets fed into every writing call.
+   use/avoid, formatting habits). Save. This context gets fed into every writing call. Also where the
+   backup export/import lives.
 2. **`/write`** — three modes:
    - **Write in my voice**: give a topic, get a voice-matched draft.
    - **Interview me**: it asks 3-4 sharp questions about your topic, then turns your answers into a draft.
@@ -48,28 +52,18 @@ generations.
 
 ## Deploying (e.g. to Vercel)
 
-Vercel's serverless functions have a read-only filesystem outside of `/tmp`, and `/tmp` doesn't persist
-between invocations — so the local-SQLite-file default above will not work in production; every write
-would throw or silently vanish. Instead:
-
-1. Create a free database at [turso.tech](https://turso.tech) (`turso db create linkedin-content-advisor`).
-2. Get the two values it needs:
-   ```bash
-   turso db show linkedin-content-advisor --url
-   turso db tokens create linkedin-content-advisor
-   ```
-3. In your Vercel project settings, add environment variables `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`, and
-   `ANTHROPIC_API_KEY`.
-4. Deploy. The app detects `TURSO_DATABASE_URL` automatically and uses the hosted database instead of a
-   local file — no code changes needed either way.
+Since there's no database, deployment is just: import the repo into Vercel, add `ANTHROPIC_API_KEY` as an
+environment variable, deploy. That's it — the API routes are stateless (your browser sends the voice
+profile and relevant posts along with each request), so there's nothing for the serverless functions to
+persist.
 
 This app has no authentication of its own — it's built for one person. Don't deploy it publicly without
 adding some form of access control (e.g. Vercel's password-protection on the Pro plan, or a simple
-middleware check) unless you're fine with anyone who finds the URL being able to use your Claude API key
-and read/write your voice profile and post history.
+middleware check) unless you're fine with anyone who finds the URL being able to use your Claude API key.
+(Your voice profile/post history itself is safe either way — it's in your browser, not the deployment.)
 
 ## Tech
 
-Next.js 14 (App Router) + TypeScript + Tailwind, `@libsql/client` for storage (local SQLite file in dev,
-Turso in production), `@anthropic-ai/sdk` for generation/analysis, `papaparse` for CSV import, `recharts`
-for charts, `framer-motion` for the landing page. Single-user by design.
+Next.js 14 (App Router) + TypeScript + Tailwind, `localStorage` for all data (no database), `@anthropic-ai/sdk`
+for generation/analysis, `papaparse` for CSV import, `recharts` for charts, `framer-motion` for the landing
+page. Single-user, browser-local by design.

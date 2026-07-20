@@ -1,8 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { fetchJson } from '@/lib/fetchJson';
-import type { VoiceProfile } from '@/lib/types';
+import { getVoiceProfile, saveVoiceProfile } from '@/lib/localStore';
 
 const DELIMITER = '\n\n---\n\n';
 
@@ -16,18 +15,15 @@ export default function VoiceClient() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetchJson<VoiceProfile>('/api/voice')
-      .then((profile) => {
-        setSamplesText((profile.sample_posts ?? []).join(DELIMITER));
-        setStyleNotes(profile.style_notes ?? '');
-        setCount((profile.sample_posts ?? []).length);
-        setSavedAt(profile.updated_at ?? null);
-      })
-      .catch((e) => setError(e instanceof Error ? e.message : 'Failed to load voice profile'))
-      .finally(() => setLoading(false));
+    const profile = getVoiceProfile();
+    setSamplesText((profile.sample_posts ?? []).join(DELIMITER));
+    setStyleNotes(profile.style_notes ?? '');
+    setCount((profile.sample_posts ?? []).length);
+    setSavedAt(profile.updated_at ?? null);
+    setLoading(false);
   }, []);
 
-  async function save() {
+  function save() {
     setSaving(true);
     setError(null);
     const sample_posts = samplesText
@@ -35,11 +31,7 @@ export default function VoiceClient() {
       .map((s) => s.trim())
       .filter(Boolean);
     try {
-      const profile = await fetchJson<VoiceProfile>('/api/voice', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ sample_posts, style_notes: styleNotes }),
-      });
+      const profile = saveVoiceProfile({ sample_posts, style_notes: styleNotes });
       setCount(sample_posts.length);
       setSavedAt(profile.updated_at ?? null);
     } catch (e) {

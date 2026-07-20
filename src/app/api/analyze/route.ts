@@ -1,22 +1,20 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { complete } from '@/lib/claude';
-import { getVoiceProfile } from '@/lib/voice';
-import { getBottomPosts, getTopPosts } from '@/lib/posts';
 import { analyzeDraftSystemPrompt } from '@/lib/prompts';
+import type { Post, VoiceProfile } from '@/lib/types';
 
 export async function POST(req: NextRequest) {
-  const { draft } = await req.json();
+  const { draft, voiceProfile, topPosts, bottomPosts } = await req.json();
   if (!draft || typeof draft !== 'string' || !draft.trim()) {
     return NextResponse.json({ error: 'draft is required' }, { status: 400 });
   }
 
+  const profile: VoiceProfile = voiceProfile ?? { sample_posts: [], style_notes: '', updated_at: null };
+  const top: Post[] = Array.isArray(topPosts) ? topPosts : [];
+  const bottom: Post[] = Array.isArray(bottomPosts) ? bottomPosts : [];
+
   try {
-    const [profile, topPosts, bottomPosts] = await Promise.all([
-      getVoiceProfile(),
-      getTopPosts(5),
-      getBottomPosts(3),
-    ]);
-    const system = analyzeDraftSystemPrompt(profile, topPosts, bottomPosts);
+    const system = analyzeDraftSystemPrompt(profile, top, bottom);
     const critique = await complete(system, `DRAFT:\n${draft.trim()}`, 1024);
     return NextResponse.json({ critique });
   } catch (err) {

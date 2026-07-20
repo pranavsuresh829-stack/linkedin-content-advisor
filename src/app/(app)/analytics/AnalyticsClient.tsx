@@ -13,16 +13,9 @@ import {
   BarChart,
 } from 'recharts';
 import ImportCsv from './ImportCsv';
-import { fetchJson } from '@/lib/fetchJson';
+import { getAllPosts } from '@/lib/localStore';
+import { engagement, engagementRate } from '@/lib/engagement';
 import type { Post } from '@/lib/types';
-
-function engagement(p: Post) {
-  return (p.reactions ?? 0) + (p.comments ?? 0) + (p.reposts ?? 0);
-}
-
-function engagementRate(p: Post) {
-  return p.impressions ? engagement(p) / p.impressions : null;
-}
 
 function weekKey(dateStr: string) {
   const d = new Date(dateStr);
@@ -34,15 +27,11 @@ function weekKey(dateStr: string) {
 export default function AnalyticsClient() {
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
 
   function load() {
     setLoading(true);
-    setError(null);
-    fetchJson<Post[]>('/api/posts')
-      .then(setPosts)
-      .catch((e) => setError(e instanceof Error ? e.message : 'Failed to load posts'))
-      .finally(() => setLoading(false));
+    setPosts(getAllPosts());
+    setLoading(false);
   }
 
   useEffect(load, []);
@@ -84,8 +73,6 @@ export default function AnalyticsClient() {
   return (
     <div className="space-y-8">
       <ImportCsv onImported={load} />
-
-      {error && <p className="text-sm text-red-600">{error}</p>}
 
       {loading ? (
         <p className="text-sm text-twilight/50">Loading...</p>

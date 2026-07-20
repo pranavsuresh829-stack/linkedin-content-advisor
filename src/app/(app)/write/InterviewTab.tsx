@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import DraftOutput from '@/components/DraftOutput';
 import { fetchJson } from '@/lib/fetchJson';
+import { getTopPosts, getVoiceProfile } from '@/lib/localStore';
 
 type Stage = 'topic' | 'questions' | 'draft';
 
@@ -46,6 +47,8 @@ export default function InterviewTab() {
           step: 'draft',
           topic,
           answers: questions.map((q, i) => ({ question: q, answer: answers[i] })),
+          voiceProfile: getVoiceProfile(),
+          topPosts: getTopPosts(5),
         }),
       });
       setDraft(data.draft);

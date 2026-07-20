@@ -1,13 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { complete } from '@/lib/claude';
-import { getVoiceProfile } from '@/lib/voice';
-import { getTopPosts } from '@/lib/posts';
 import {
   interviewDraftSystemPrompt,
   interviewDraftUserMessage,
   interviewQuestionsSystemPrompt,
 } from '@/lib/prompts';
-import type { InterviewQA } from '@/lib/types';
+import type { InterviewQA, Post, VoiceProfile } from '@/lib/types';
 
 export async function POST(req: NextRequest) {
   const body = await req.json();
@@ -28,13 +26,19 @@ export async function POST(req: NextRequest) {
   }
 
   if (body.step === 'draft') {
-    const { topic, answers } = body as { topic: string; answers: InterviewQA[] };
+    const { topic, answers, voiceProfile, topPosts } = body as {
+      topic: string;
+      answers: InterviewQA[];
+      voiceProfile?: VoiceProfile;
+      topPosts?: Post[];
+    };
     if (!topic || !Array.isArray(answers) || answers.length === 0) {
       return NextResponse.json({ error: 'topic and answers are required' }, { status: 400 });
     }
+    const profile: VoiceProfile = voiceProfile ?? { sample_posts: [], style_notes: '', updated_at: null };
+    const posts: Post[] = Array.isArray(topPosts) ? topPosts : [];
     try {
-      const [profile, topPosts] = await Promise.all([getVoiceProfile(), getTopPosts(5)]);
-      const system = interviewDraftSystemPrompt(profile, topPosts);
+      const system = interviewDraftSystemPrompt(profile, posts);
       const draft = await complete(system, interviewDraftUserMessage(topic, answers), 1024);
       return NextResponse.json({ draft });
     } catch (err) {
