@@ -18,8 +18,8 @@ const workSans = Work_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Cairn — personal LinkedIn writing tool',
-  description: 'Voice-matched LinkedIn drafting and real post analytics, marked by what already worked.',
+  title: 'Cairn — personal LinkedIn & Instagram writing tool',
+  description: 'Voice-matched drafting for LinkedIn and Instagram, plus real post analytics, marked by what already worked.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

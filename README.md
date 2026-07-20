@@ -1,7 +1,8 @@
 # Cairn
 
-A personal LinkedIn writing tool — self-hosted alternative to Stanley (getstanley.ai). No monthly fee, no scheduling/publishing.
-Just voice-matched writing and real analytics from your own post history.
+A personal LinkedIn + Instagram writing tool — self-hosted alternative to Stanley (getstanley.ai). No
+monthly fee, no scheduling/publishing. Just voice-matched writing and real analytics from your own post
+history.
 
 It does **not** connect to LinkedIn's API (individual developer access can't read your feed/analytics,
 and this tool intentionally skips posting/scheduling). Analytics come from CSV exports you upload manually.
@@ -36,12 +37,17 @@ JSON file you can re-import with **Import backup**.
 1. **`/voice`** — paste 15-20 of your best/most-you LinkedIn posts and add style notes (tone, phrases you
    use/avoid, formatting habits). Save. This context gets fed into every writing call. Also where the
    backup export/import lives.
-2. **`/write`** — three modes:
+2. **`/write`** (LinkedIn) — three modes:
    - **Write in my voice**: give a topic, get a voice-matched draft.
    - **Interview me**: it asks 3-4 sharp questions about your topic, then turns your answers into a draft.
    - **Analyze a draft**: paste something you wrote, get a critique against your voice profile and (if
      imported) your historically top/bottom performing posts.
-3. **`/analytics`** — upload a CSV export from LinkedIn's post/creator analytics. Since LinkedIn's exact
+3. **`/instagram`** — two modes:
+   - **Captions**: shorter, more visual-first than a LinkedIn post, ends with hashtag suggestions.
+   - **Video script**: a timestamped Reel script (hook / body / CTA). Each beat has a SCRIPT line (what to
+     say/show) and a VISUAL line — a concrete, filmable shot suggestion, so you know what to actually point
+     the camera at, not just what to say. Ends with a caption + hashtags for the post itself.
+4. **`/analytics`** — upload a CSV export from LinkedIn's post/creator analytics. Since LinkedIn's exact
    export column names aren't fixed and can vary, the importer shows a column-mapping step after you choose
    a file — map whatever headers your export has to date/impressions/reactions/comments/reposts/content.
    No live API pull; re-upload a fresh export whenever you want updated numbers.

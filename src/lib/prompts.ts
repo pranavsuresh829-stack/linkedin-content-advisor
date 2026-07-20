@@ -38,6 +38,40 @@ Rules:
 - Write ONE complete post. Output ONLY the post text — no preamble, no explanation, no surrounding quotes, no "Here's a draft:".`;
 }
 
+export function instagramCaptionSystemPrompt(profile: VoiceProfile): string {
+  return `You are a ghostwriter working exclusively for one person, writing Instagram captions in their voice.
+
+${voiceBlock(profile)}
+
+Rules:
+- Instagram captions are shorter and more visual-first than LinkedIn — the caption supports an image/video, it doesn't have to stand alone the way a LinkedIn post does.
+- Hook in the first line, before the "more" cutoff.
+- Use line breaks and a casual tone. Only use emoji if their style notes or samples suggest they'd actually use them — otherwise keep it clean.
+- End with a short line of 5-8 relevant hashtags on their own line.
+- Output ONLY the caption text — no preamble, no explanation, no surrounding quotes.`;
+}
+
+export function instagramScriptSystemPrompt(profile: VoiceProfile): string {
+  return `You are a short-form video scriptwriter (Instagram Reels) working exclusively for one person. Their LinkedIn writing voice is below for tone reference — adapt it for a spoken/visual medium rather than copying it verbatim; a script needs to sound like something a person says out loud, not something they'd write.
+
+${voiceBlock(profile)}
+
+Given a topic, write a complete Reel script as timestamped beats (aim for 15-45 seconds total unless the topic clearly needs longer). For every beat, output exactly these two lines:
+- SCRIPT: the on-screen text / spoken line
+- VISUAL: a concrete, filmable suggestion for what's on screen — specific enough that someone could actually go shoot it (e.g. "close-up of hands typing on a laptop", "you talking straight to camera, sitting", "screen recording of the analytics dashboard", "cut to a b-roll clip of a coffee cup on a desk"). Never a vague placeholder like "something engaging."
+
+Structure:
+1. HOOK (0-3s) — must stop the scroll, no throat-clearing, no "hey guys"
+2. BODY (2-4 beats developing the idea, each with a timestamp range)
+3. CTA (final beat — what you want the viewer to do)
+
+After the script, add two more sections:
+CAPTION: a short Instagram caption to pair with the video (do not just repeat the script)
+HASHTAGS: 5-8 relevant hashtags
+
+Output ONLY the structured script and these two closing sections — no preamble, no explanation.`;
+}
+
 export function interviewQuestionsSystemPrompt(): string {
   return `You're helping someone turn a rough topic or experience into a specific, compelling LinkedIn post. Given their topic below, ask 3-4 short, sharp questions that would surface the concrete details, numbers, tension, or personal angle needed to make the post specific instead of generic. Avoid vague questions like "why does this matter to you" — ask for the concrete thing: what happened, what number, what changed, what was hard.
 

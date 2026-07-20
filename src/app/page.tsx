@@ -5,7 +5,7 @@ import CairnMascot from '@/components/CairnMascot';
 const CAPABILITIES = [
   {
     title: 'Write in your voice',
-    body: 'Give it a topic. It drafts a post trained on the style of your own past writing, not a generic template.',
+    body: 'LinkedIn posts, Instagram captions, and Reel scripts with a shot list — all trained on the style of your own past writing, not a generic template.',
   },
   {
     title: 'See what actually worked',
@@ -22,7 +22,7 @@ export default function LandingPage() {
     <div className="bg-glacier">
       <div className="relative">
         <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center gap-2 px-8 py-6">
-          <CairnMascot className="h-7 w-auto" />
+          <CairnMascot className="h-9 w-auto" />
           <span className="font-display text-base font-medium text-glacier">Cairn</span>
         </div>
         <MountainHero />

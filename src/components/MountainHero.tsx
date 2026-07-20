@@ -129,8 +129,8 @@ export default function MountainHero() {
               Backed by what&rsquo;s worked before.
             </h1>
             <p className="relative mt-5 max-w-md font-body text-base font-normal leading-relaxed text-glacier/80">
-              A personal LinkedIn writing tool — voice-matched drafts and real post analytics,
-              without the monthly fee.
+              A personal writing tool for LinkedIn and Instagram — voice-matched drafts, Reel scripts, and
+              real post analytics, without the monthly fee.
             </p>
             <Link
               href="/write"
