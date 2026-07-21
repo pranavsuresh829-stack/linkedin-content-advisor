@@ -13,8 +13,8 @@ and this tool intentionally skips posting/scheduling). Analytics come from CSV e
    ```bash
    npm install
    ```
-2. Get an Anthropic API key at [console.anthropic.com](https://console.anthropic.com) (Settings → API Keys),
-   add a bit of credit under Billing.
+2. Get a free Gemini API key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey) — just a
+   Google login, no credit card, no billing setup.
 3. Copy `.env.example` to `.env.local` and fill in your key:
    ```bash
    cp .env.example .env.local
@@ -27,7 +27,7 @@ and this tool intentionally skips posting/scheduling). Analytics come from CSV e
 
 All data (your voice profile, sample posts, imported analytics, drafts) lives in your browser's
 `localStorage` — there's no database and nothing is synced anywhere. That means: no extra accounts to set
-up, it deploys anywhere with zero config beyond the Anthropic key, but your data is tied to one browser on
+up, it deploys anywhere with zero config beyond the Gemini key, but your data is tied to one browser on
 one device, and clearing your browser data deletes it permanently. Use the **Export backup** button on
 `/voice` periodically (and definitely before clearing browser data or switching browsers) — it downloads a
 JSON file you can re-import with **Import backup**.
@@ -58,18 +58,18 @@ generations.
 
 ## Deploying (e.g. to Vercel)
 
-Since there's no database, deployment is just: import the repo into Vercel, add `ANTHROPIC_API_KEY` as an
+Since there's no database, deployment is just: import the repo into Vercel, add `GEMINI_API_KEY` as an
 environment variable, deploy. That's it — the API routes are stateless (your browser sends the voice
 profile and relevant posts along with each request), so there's nothing for the serverless functions to
 persist.
 
 This app has no authentication of its own — it's built for one person. Don't deploy it publicly without
 adding some form of access control (e.g. Vercel's password-protection on the Pro plan, or a simple
-middleware check) unless you're fine with anyone who finds the URL being able to use your Claude API key.
+middleware check) unless you're fine with anyone who finds the URL being able to use your Gemini API key.
 (Your voice profile/post history itself is safe either way — it's in your browser, not the deployment.)
 
 ## Tech
 
-Next.js 14 (App Router) + TypeScript + Tailwind, `localStorage` for all data (no database), `@anthropic-ai/sdk`
-for generation/analysis, `papaparse` for CSV import, `recharts` for charts, `framer-motion` for the landing
-page. Single-user, browser-local by design.
+Next.js 14 (App Router) + TypeScript + Tailwind, `localStorage` for all data (no database),
+`@google/generative-ai` (Gemini, free tier) for generation/analysis, `papaparse` for CSV import, `recharts`
+for charts, `framer-motion` for the landing page. Single-user, browser-local by design.

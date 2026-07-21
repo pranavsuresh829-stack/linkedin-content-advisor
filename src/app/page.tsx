@@ -13,7 +13,7 @@ const CAPABILITIES = [
   },
   {
     title: 'No monthly fee',
-    body: 'Runs on your own Claude API key. Your data stays local. Cancel nothing, because there was never anything to cancel.',
+    body: 'Runs on a free Gemini API key — no credit card. Your data stays local. Cancel nothing, because there was never anything to cancel.',
   },
 ];
 

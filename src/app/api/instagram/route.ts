@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { complete } from '@/lib/claude';
+import { complete } from '@/lib/ai';
 import { instagramCaptionSystemPrompt, instagramScriptSystemPrompt } from '@/lib/prompts';
 import type { VoiceProfile } from '@/lib/types';
 
